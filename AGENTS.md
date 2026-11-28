@@ -34,5 +34,6 @@ Verify by execution before calling it done: build, serve + curl, typecheck — o
 - **Listings:** each one is a `<details>`/`<summary>` keyed by the file name; `Chart.php` starts `open`, the supporting files start closed. Line ids exist either way, so anchors keep working; a small inline script opens the containing listing when a ref is followed.
 - **Backport:** `BACKPORT.md` is written at the end of every round — one section per proposed template change with target file and replacement text, then what the lesson shipped. Update it when a round adds or disproves a proposal.
 - **Origin pinning:** the origin is cited at commit `6987fdb` (link in `README.md` Sources). If the origin moves, re-read it at the new SHA and re-check every `file:line`.
+- **Origin snapshot:** `src/origin/Chart.php` is a byte-identical copy of that commit, with provenance in `src/origin/README.md` and its SHA-256 asserted by `php src/build.php`. Never edit it; refresh it only by replacing both files and the hash.
 - **Gitignore:** `node_modules/`, `dist/` appended.
 

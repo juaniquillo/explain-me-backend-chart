@@ -39,5 +39,5 @@ grep -c 'fill-blue-600' dist/app.css                                   # paint a
 grep -c 'bg-blue-600' dist/app.css                                     # safelisted legend swatch
 ```
 
-`dist/` and `node_modules/` are gitignored. `php src/build.php` is deterministic: same input, same `index.html` hash, and it fails the build if an assertion about the rendered markup stops holding or if a `file:line` ref points at a line the page does not print.
+`dist/` and `node_modules/` are gitignored. `php src/build.php` is deterministic: same input, same `index.html` hash, and it fails the build if an assertion about the rendered markup stops holding, if a `file:line` ref points at a line the page does not print, or if `src/origin/Chart.php` no longer hashes to the pinned commit.
 

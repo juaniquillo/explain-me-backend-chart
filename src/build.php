@@ -101,11 +101,16 @@ foreach ($designs as $key => $design) {
 // Build-time assertions. These are the same facts the page claims, checked
 // against the markup that was just produced — so a broken theme path or a
 // silent fallback fails the build instead of shipping a wrong lesson.
+$originHash = 'fcf48ac736e58f7542f95e2d9b48c867e9835f4ce687f820dd68a5542bd21547';
+$originBytes = 11579;
+
 $circumference = 2 * M_PI * 45;
 preg_match_all('/stroke-dasharray="([0-9.]+) ([0-9.]+)"/', $donuts['classic'], $dashes);
 $dashTotal = array_sum(array_map('floatval', $dashes[1] ?? []));
 
 $checks = [
+    'the origin snapshot still matches 6987fdb' => hash_file('sha256', __DIR__.'/origin/Chart.php') === $originHash
+        && filesize(__DIR__.'/origin/Chart.php') === $originBytes,
     'classic is painted from its theme' => str_contains($rendered['classic'], 'fill-blue-600')
         && str_contains($rendered['classic'], 'stroke-slate-300'),
     'soft is painted from its theme' => str_contains($rendered['soft'], 'fill-indigo-600'),

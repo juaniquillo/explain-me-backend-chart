@@ -8,6 +8,10 @@
 @source "../app";
 @source "../build.php";
 
+/* Root markdown is documentation, not UI: README/BACKPORT/TOPIC prose must not
+   add utilities to the stylesheet (BACKPORT.md alone used to leak 221 bytes). */
+@source not "../../*.md";
+
 /* Chart::swatch() derives `bg-*` from the theme's `stroke-*` while the page
    renders, so Tailwind never sees these literals. Without this safelist the
    legend dots carry a class with no CSS behind them — the exact failure the

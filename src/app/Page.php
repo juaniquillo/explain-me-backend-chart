@@ -19,7 +19,7 @@ final class Page
 {
     private const ROOT = __DIR__.'/../..';
 
-    private const ORIGIN = 'https://github.com/juaniquillo/components-kitchen-sink/blob/main/app/DesignSystem/Examples/Chart.php';
+    private const ORIGIN = 'https://github.com/juaniquillo/components-kitchen-sink/blob/6987fdb128042f97421705871a2a7c42cd844f92/app/DesignSystem/Examples/Chart.php';
 
     private const TEMPLATE = 'https://github.com/juaniquillo/explain-me-template';
 
@@ -709,7 +709,9 @@ HTML);
     <code>src/app/Svg</code>, <code>src/themes/*/chart.php</code> — the thing being explained here,
     rendered by <code>src/build.php</code>.</li>
   <li><strong>Origin.</strong> <a href="{$origin}">components-kitchen-sink — app/DesignSystem/Examples/Chart.php</a>
-    (<code>main</code>, read at the time of writing).</li>
+    — pinned to commit <code>6987fdb</code>. A byte-identical snapshot is checked in at
+    <code>src/origin/Chart.php</code>, so the <code>file:line</code> citations in this lesson survive
+    any later change upstream.</li>
   <li><strong>Docs consulted.</strong>
     <a href="https://github.com/juaniquillo/svg-backend-components">svg-backend-components</a> README
     (component/factory/shape/path API),

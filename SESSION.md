@@ -63,6 +63,7 @@ Running session log. Append one entry per prompt/response round. This is the tra
 - Wrote `BACKPORT.md`: Part 0 makes `BACKPORT.md` mandatory (with exact `prompt.md` / `AGENTS.md` / `README.md` text and a skeleton), then six substantive proposals with target file + replacement text + evidence, seven one-liners, and a "not proposing" list. Closed with "what this lesson shipped" so the template agent can judge the proposals without seeing the lesson.
 - Ranked by repetition across lessons, not taste: the serving-story rule (4/5 lessons), `Live demo:` (2 + no slot in the skeleton), origin `file:line` stability, the duplicated section spec, `## Verified`, and blessing refs-resolved-at-build-time (3 lessons invented 3 answers).
 - Wired the new convention into this repo: `README.md` links `BACKPORT.md` from the friction section and now pins the origin to commit `6987fdb`; `AGENTS.md` records the backport and pinning rules.
+- Dogfooded the backport before handing it over: split `How demo works` from a new `## Verified`, adopted the one-serving-story wording, and checked in a byte-identical origin snapshot at `src/origin/Chart.php` (provenance in `src/origin/README.md`, SHA-256 asserted by the build). `BACKPORT.md` §3 and §5 were updated with what actually happened when the proposals were applied.
 
 ### Next
 
