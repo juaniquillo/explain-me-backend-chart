@@ -1,3 +1,5 @@
+# .gitignore
+
 # Keep template-agnostic. Per-lesson, append the ignores your stack needs, e.g.:
 # Node: node_modules/ dist/ .next/ out/ *.log
 # Python: __pycache__/ *.pyc .venv/ venv/ .env
@@ -7,3 +9,7 @@ Thumbs.db
 .vscode/
 .idea/
 *.swp
+
+# Node (Tailwind CLI only) and built output
+node_modules/
+dist/

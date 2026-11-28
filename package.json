@@ -1,0 +1,15 @@
+{
+  "name": "explain-me-backend-chart",
+  "private": true,
+  "description": "Static lesson page for server-rendered SVG charts in PHP.",
+  "scripts": {
+    "build": "php src/build.php && tailwindcss -i src/assets/input.css -o dist/app.css --minify",
+    "build:html": "php src/build.php",
+    "serve": "php -S 127.0.0.1:8000 -t dist",
+    "lint": "php src/lint.php"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

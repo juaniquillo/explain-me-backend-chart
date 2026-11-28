@@ -23,11 +23,16 @@ Verify by execution before calling it done: build, serve + curl, typecheck — o
 
 ## Per-topic overrides
 
-<!-- Fill per-lesson with stack-specific commands and explanation method. Example:
-- Run: `npm run dev` (primary), `npm run build` + `npm run preview`, `npm run typecheck`
-- Deps: `vite@7` (dev server + build), `tailwindcss@4` (demo styling) — why each is needed
-- Env: `.env` location + required vars (e.g. `VITE_SITE_URL`), unset fallback, where production values live
-- Delivery: static site (default) / interactive / cli — why this vehicle fits the concept
-- Method for this tech: overall / usage examples / code walkthrough / interactive + graphs / gotchas
-- Gitignore: append the lines your stack needs (e.g. Node: `node_modules/ dist/` / Python: `__pycache__/ .venv/`)
--->
+- **Run:** `npm run build` (primary — `php src/build.php`, then Tailwind CLI into `dist/`), `npm run serve` (`php -S 127.0.0.1:8000 -t dist`), `npm run lint` (`php -l` over every file).
+- **Deps:** `tailwindcss@4` + `@tailwindcss/cli@4`, dev-only — the chart emits Tailwind class names, so the CSS build *is* the paint layer. No PHP dependencies; the origin's Laravel packages are explained, not installed.
+- **Env:** none. No `.env`; there is nothing to configure at build or serve time.
+- **Delivery:** static site (build output `dist/`), served locally; no hosted deploy.
+- **Method for this tech:** overall explanation + usage example + code walkthrough with `file:line` anchors + rendered charts as the "graphs" + gotchas. PHP/SVG idioms (viewBox units, `?:` guards, `require`-returned arrays, tokenizer highlighting) are explained on first use; general PHP is not.
+- **Fidelity rule:** `src/app/Chart.php` is a line-for-line port of the origin — same signatures, constants and fallback, including `donut()`, `swatch()` and `sliceOpacity()`. Deviations are listed in its docblock and in the page's "Fidelity" callout. Keep it that way when editing.
+- **Derived classes:** `swatch()` produces `bg-*` names at runtime, which Tailwind cannot see. They are safelisted with `@source inline(...)` in `src/assets/input.css`; if you add a design, add its `bg-*` pair there or its legend dots will be unpainted.
+- **Refs:** every `file:line` on the page is resolved by searching the real file at build time (`Page::ref()`), and `Page::assertAnchors()` fails the build if a ref points at a line the page does not list.
+- **Listings:** each one is a `<details>`/`<summary>` keyed by the file name; `Chart.php` starts `open`, the supporting files start closed. Line ids exist either way, so anchors keep working; a small inline script opens the containing listing when a ref is followed.
+- **Backport:** `BACKPORT.md` is written at the end of every round — one section per proposed template change with target file and replacement text, then what the lesson shipped. Update it when a round adds or disproves a proposal.
+- **Origin pinning:** the origin is cited at commit `6987fdb` (link in `README.md` Sources). If the origin moves, re-read it at the new SHA and re-check every `file:line`.
+- **Gitignore:** `node_modules/`, `dist/` appended.
+

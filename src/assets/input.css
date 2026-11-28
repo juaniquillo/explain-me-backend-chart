@@ -1,0 +1,372 @@
+@import "tailwindcss";
+
+/* Tailwind only emits CSS for class names it can read in a scanned file. The
+   chart's paint lives in PHP arrays, so the theme folders must be scanned —
+   otherwise every chart renders unpainted while the markup still says
+   fill-indigo-600. This is the trap described in the Gotchas section. */
+@source "../themes";
+@source "../app";
+@source "../build.php";
+
+/* Chart::swatch() derives `bg-*` from the theme's `stroke-*` while the page
+   renders, so Tailwind never sees these literals. Without this safelist the
+   legend dots carry a class with no CSS behind them — the exact failure the
+   "swatch" gotcha describes. */
+@source inline("bg-blue-600 dark:bg-blue-500 bg-indigo-600 dark:bg-indigo-500 bg-emerald-600 dark:bg-emerald-500 bg-current");
+
+/* The toggle writes data-theme on <html>; the inline boot script in the page
+   head seeds it from prefers-color-scheme. System preference is the default. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  html[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-stone-50 text-zinc-800 antialiased dark:bg-zinc-950 dark:text-zinc-300;
+    font-family: var(--font-sans);
+  }
+
+  code,
+  pre {
+    font-family: var(--font-mono);
+  }
+
+  a {
+    @apply text-blue-700 underline decoration-blue-300 underline-offset-2 hover:text-blue-900 hover:decoration-blue-500 dark:text-blue-400 dark:decoration-white/60 dark:hover:text-blue-300 dark:hover:decoration-white;
+  }
+
+  ::selection {
+    @apply bg-blue-200 text-blue-950 dark:bg-blue-900 dark:text-blue-50;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-3xl px-5;
+  }
+
+  .page-head {
+    @apply pt-16 pb-6;
+  }
+
+  .eyebrow {
+    @apply mb-4 text-xs font-medium tracking-[0.18em] text-zinc-500 uppercase dark:text-zinc-400;
+  }
+
+  h1 {
+    @apply text-4xl leading-[1.05] font-semibold tracking-tight text-balance text-zinc-900 sm:text-5xl dark:text-zinc-50;
+  }
+
+  .lede {
+    @apply mt-5 max-w-2xl text-lg leading-relaxed text-zinc-600 dark:text-zinc-400;
+  }
+
+  .lede-small {
+    @apply text-sm text-zinc-500 dark:text-zinc-400;
+  }
+
+  .meta {
+    @apply mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-zinc-500 dark:text-zinc-400;
+  }
+
+  .toc {
+    @apply my-4 border-y border-zinc-200 dark:border-zinc-800;
+  }
+
+  .toc ol {
+    @apply flex flex-wrap gap-x-5 gap-y-1 py-3 text-sm;
+  }
+
+  .toc a {
+    @apply inline-flex items-baseline gap-1.5;
+  }
+
+  .toc-n {
+    @apply font-mono text-[10px] text-zinc-400 dark:text-zinc-500;
+  }
+
+  .lesson {
+    @apply mt-14 scroll-mt-6;
+  }
+
+  h2 {
+    @apply flex items-baseline gap-3 text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50;
+  }
+
+  .h2-n {
+    @apply font-mono text-xs font-normal text-zinc-400 dark:text-zinc-500;
+  }
+
+  .lesson h3 {
+    @apply mt-8 mb-2 text-base font-semibold text-zinc-900 dark:text-zinc-100;
+  }
+
+  .lesson p {
+    @apply mt-4 text-[15px] leading-7 text-zinc-700 dark:text-zinc-300;
+  }
+
+  .bullets {
+    @apply mt-4 list-disc space-y-2 pl-5 text-[15px] leading-7 text-zinc-700 dark:text-zinc-300;
+  }
+
+  .bullets li::marker {
+    @apply text-zinc-400 dark:text-zinc-600;
+  }
+
+  .steps {
+    @apply mt-4 list-decimal space-y-3 pl-5 text-[15px] leading-7 text-zinc-700 dark:text-zinc-300;
+  }
+
+  .steps strong {
+    @apply font-semibold text-zinc-900 dark:text-zinc-100;
+  }
+
+  .lesson code {
+    @apply rounded-sm bg-zinc-100 px-1 py-0.5 font-mono text-[0.85em] text-zinc-800 dark:bg-zinc-900 dark:text-zinc-200;
+  }
+
+  .ref {
+    @apply font-mono text-[0.85em];
+  }
+
+  .pipeline {
+    @apply mt-6 flex flex-wrap items-stretch gap-1 rounded-lg border border-zinc-200 bg-white p-3 text-center dark:border-zinc-800 dark:bg-zinc-900/60;
+  }
+
+  .pipe {
+    @apply min-w-0 flex-1 px-2 py-2;
+  }
+
+  .pipe b {
+    @apply block text-[13px] font-semibold text-zinc-900 dark:text-zinc-100;
+  }
+
+  .pipe span {
+    @apply mt-0.5 block text-[11px] text-zinc-500 dark:text-zinc-400;
+  }
+
+  .pipe-arrow {
+    @apply self-center text-zinc-300 dark:text-zinc-700;
+  }
+
+  .table-wrap {
+    @apply mt-6 overflow-x-auto rounded-lg border border-zinc-200 dark:border-zinc-800;
+  }
+
+  .table-wrap table {
+    @apply w-full border-collapse text-left text-[13px] leading-6;
+  }
+
+  .table-wrap th,
+  .table-wrap td {
+    @apply border-b border-zinc-200 px-3 py-2 align-top dark:border-zinc-800;
+  }
+
+  .table-wrap thead th {
+    @apply bg-zinc-50 text-[11px] font-semibold tracking-wide text-zinc-500 uppercase dark:bg-zinc-900 dark:text-zinc-400;
+  }
+
+  .table-wrap tbody th {
+    @apply font-medium whitespace-nowrap text-zinc-800 dark:text-zinc-200;
+  }
+
+  .table-wrap tbody td {
+    @apply text-zinc-600 dark:text-zinc-400;
+  }
+
+  .table-wrap tbody tr:last-child th,
+  .table-wrap tbody tr:last-child td {
+    @apply border-b-0;
+  }
+
+  .chart-grid {
+    @apply mt-6 grid gap-4 sm:grid-cols-2;
+  }
+
+  .chart-card {
+    @apply rounded-lg border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900/50;
+  }
+
+  .chart-head {
+    @apply flex items-center justify-between gap-2;
+  }
+
+  .chart-name {
+    @apply text-sm font-medium text-zinc-900 dark:text-zinc-100;
+  }
+
+  .pill {
+    @apply rounded-full border border-zinc-200 px-2 py-0.5 font-mono text-[10px] tracking-wide text-zinc-500 uppercase dark:border-zinc-700 dark:text-zinc-400;
+  }
+
+  .pill-on {
+    @apply border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950 dark:text-emerald-400;
+  }
+
+  .chart-surface {
+    @apply mt-4 text-zinc-800 dark:text-zinc-200;
+  }
+
+  .chart-note {
+    @apply mt-3 border-t border-dashed border-zinc-200 pt-3 text-[12px] leading-5 text-zinc-500 dark:border-zinc-800 dark:text-zinc-400;
+  }
+
+  .spark {
+    @apply mt-4 grid grid-cols-[auto_1fr] items-end gap-3;
+  }
+
+  .spark-copy {
+    @apply flex flex-col;
+  }
+
+  .spark-total {
+    @apply text-lg leading-none font-semibold tabular-nums text-zinc-900 dark:text-zinc-100;
+  }
+
+  .spark-cap {
+    @apply mt-1 text-[10px] tracking-wide text-zinc-500 uppercase dark:text-zinc-400;
+  }
+
+  .legend {
+    /* No text colour on purpose: the fallback palette is `bg-current`, so the
+       legend has to inherit the same colour as the ring it labels. */
+    @apply mt-4 flex flex-col items-center gap-1 text-[11px];
+  }
+
+  .legend li {
+    @apply flex items-center gap-1.5;
+  }
+
+  .legend-dot {
+    @apply h-2.5 w-2.5 shrink-0 rounded-full;
+  }
+
+  .callout {
+    @apply mt-6 border-l-2 border-zinc-300 pl-4 text-[14px] leading-6 text-zinc-600 dark:border-zinc-700 dark:text-zinc-400;
+  }
+
+  .cmd {
+    @apply mt-6 overflow-x-auto rounded-lg bg-zinc-900 p-4 font-mono text-[12.5px] leading-6 whitespace-pre text-zinc-100 dark:border dark:border-zinc-800 dark:bg-zinc-900/80;
+  }
+
+  .cmd code {
+    @apply bg-transparent p-0 text-inherit;
+  }
+
+  .listing {
+    @apply mt-6 overflow-hidden rounded-lg border border-zinc-200 dark:border-zinc-800;
+  }
+
+  .listing > summary {
+    @apply flex cursor-pointer list-none items-center gap-2 bg-zinc-50 px-3 py-1.5 font-mono text-[11px] select-none hover:bg-zinc-100 dark:bg-zinc-900 dark:hover:bg-zinc-800/80;
+  }
+
+  .listing > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .listing > summary:focus-visible {
+    @apply outline-2 outline-offset-[-2px] outline-blue-500;
+  }
+
+  .listing[open] > summary {
+    @apply border-b border-zinc-200 dark:border-zinc-800;
+  }
+
+  .listing-path {
+    @apply text-zinc-600 dark:text-zinc-400;
+  }
+
+  .listing-meta {
+    @apply ml-auto flex items-center gap-3 text-[10px] tracking-wide text-zinc-400 uppercase;
+  }
+
+  .listing-lines {
+    @apply tracking-normal normal-case;
+  }
+
+  /* Chevron drawn with borders, not a glyph: no font can turn it into tofu. */
+  .listing > summary::before {
+    content: "";
+    @apply h-[0.45rem] w-[0.45rem] shrink-0 rotate-[-45deg] border-r-[1.5px] border-b-[1.5px] border-current transition-transform duration-150 motion-reduce:transition-none;
+  }
+
+  .listing[open] > summary::before {
+    @apply rotate-45;
+  }
+
+  .code {
+    @apply overflow-x-auto bg-white p-4 font-mono text-[12.5px] leading-[1.75] whitespace-pre dark:bg-zinc-950;
+  }
+
+  .line {
+    @apply block pr-4 pl-[3.6ch] -indent-[3.6ch];
+  }
+
+  /* The gutter is generated content, not text: it must not be read out or
+     counted as content by screen readers and contrast audits. */
+  .line::before {
+    content: attr(data-line);
+    @apply inline-block w-[3.6ch] pr-[0.9ch] text-right text-[11px] whitespace-nowrap text-zinc-500 select-none dark:text-zinc-500;
+  }
+
+  .line:target {
+    @apply bg-amber-50 dark:bg-amber-950/40;
+  }
+
+  .sources {
+    @apply mt-4 list-decimal space-y-3 pl-5 text-[14px] leading-6 text-zinc-700 dark:text-zinc-300;
+  }
+
+  .page-foot {
+    @apply mt-16 border-t border-zinc-200 py-8 text-xs text-zinc-500 dark:border-zinc-800 dark:text-zinc-400;
+  }
+
+  .theme-toggle {
+    @apply fixed top-4 right-4 z-10 rounded-full border border-zinc-200 bg-white/90 px-3 py-1.5 text-xs font-medium text-zinc-600 shadow-sm backdrop-blur hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900/90 dark:text-zinc-400 dark:hover:text-zinc-100;
+  }
+
+  .tok-comment {
+    @apply text-zinc-500 italic dark:text-zinc-400;
+  }
+
+  .tok-keyword {
+    @apply text-fuchsia-700 dark:text-fuchsia-400;
+  }
+
+  .tok-name {
+    @apply text-sky-800 dark:text-sky-300;
+  }
+
+  .tok-var {
+    @apply text-amber-700 dark:text-amber-300;
+  }
+
+  .tok-num {
+    @apply text-orange-700 dark:text-orange-400;
+  }
+
+  .tok-str {
+    @apply text-emerald-700 dark:text-emerald-300;
+  }
+
+  .tok-op,
+  .tok-punc {
+    @apply text-zinc-500 dark:text-zinc-400;
+  }
+
+  .tok-tag {
+    @apply text-rose-700 dark:text-rose-400;
+  }
+}

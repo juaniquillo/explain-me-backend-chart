@@ -1,44 +1,30 @@
 # Topic
 
-Fill this per-lesson before running the first prompt. Short is fine for easy topics, go long for hard ones. Do not leave any `<!-- ... -->` placeholders — if one remains, the agent must stop and ask.
-
-<!-- EXAMPLE (delete before running) — a small filled TOPIC.md:
-## Tech
-URL query strings
-
-## Delivery
-static site
-
-## What I worked on
-Parsing `?page=2&sort=asc` inside a request handler; the framework hands me an opaque object.
-
-## What confuses me / what I need
-Why do repeated keys (`?a=1&a=2`) come back as an array in one framework and last-wins in another?
--->
-
 ## Tech
 
-<!-- Plain-text name of the tech. Source value for the README title and the explain-me-<topic> repo name; stack details go in AGENTS.md. -->
+Server-rendered SVG charts in PHP
 
 ## Delivery
 
-<!-- Keep one line as plain text, delete the rest. Default: static site. -->
 - static site — detailed write-up page + README, no hands-on widgets
-- interactive — static site plus try-it elements bound to the concept
-- cli — terminal-native tech: command transcript + output instead of a page
 
 ## What I worked on
 
-<!-- What tech, where did you touch it? -->
+`Chart::bars()` and `Chart::sparkline()` in `app/DesignSystem/Examples/Chart.php` of a Laravel design system (components-kitchen-sink), then the `Chart::donut()` / `Chart::swatch()` pair that landed the next day. The chart is built as a tree of PHP SVG components and painted with Tailwind classes resolved from the active design's `chart` theme group. No client-side chart library, no JSON payload, no JavaScript.
 
 ## Origin link
 
-<!-- Repo, PR, or file where you encountered it, e.g. https://github.com/you/repo/blob/main/path/to/file.ts -->
+https://github.com/juaniquillo/components-kitchen-sink/blob/main/app/DesignSystem/Examples/Chart.php
 
 ## What I think happens
 
-<!-- Your current mental model, even if wrong. -->
+The server builds an SVG component tree and the design supplies the classes. I can follow the individual `rect` / `path` calls, but I don't see how the design's theme lookup plugs into that tree, or what happens when a design ships no chart theme.
 
 ## What confuses me / what I need
 
-<!-- Specific questions, errors, surprises. -->
+- Why build charts on the backend at all instead of Chart.js or D3? What am I giving up?
+- How does the `chart` palette resolve, and why is a single `catch` enough for both a missing theme file and a missing variant? Why is `currentColor` the safe fallback?
+- The coordinate math: why `232×96`, why `step = 20`, why a baseline at `72`, why the `max(2, ...)` floor — and where the sparkline's `116 / 22 / 30` come from.
+- Tailwind classes inside SVG: how do `fill-*` / `stroke-*` classes apply to a `<rect>`, what makes `group-hover` work there, and what breaks when Tailwind cannot see the literals?
+- Accessibility: why one chart is `role="img"` with a label while the sparkline is `aria-hidden="true"`, and what the per-bar `<title>` adds.
+- The donut: how does a dash on a `<circle>` become a slice, why does the legend need a different class (`bg-*`) than the ring (`stroke-*`), and why do the slices differ by opacity instead of colour?
